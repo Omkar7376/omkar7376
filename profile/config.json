@@ -1,0 +1,123 @@
+{
+  "username": "Omkar7376",
+  "shortName": "OMKAR",
+  "role": "Android Developer & Aspiring Data Scientist",
+  "location": "Maharashtra, India",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.39,
+      "top": 0.09,
+      "width": 0.32,
+      "height": 0.31
+    }
+  },
+  "about": [
+    {
+      "message": "feat: expanding into ML, NumPy & data visualization",
+      "date": "today"
+    },
+    {
+      "message": "learn: training predictive models in Python & Pandas",
+      "date": "this week"
+    },
+    {
+      "message": "ship: BeatTrail Compose music app & StitchUp backend",
+      "date": "last month"
+    },
+    {
+      "message": "init: started Android & Kotlin journey at TKIET MCA",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Kotlin",
+    "Android",
+    "Jetpack Compose",
+    "Python",
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "Ktor",
+    "Flutter",
+    "Dart",
+    "MySQL",
+    "Firebase",
+    "Git",
+    "Postman",
+    "NumPy",
+    "Pandas"
+  ],
+  "projects": [
+    {
+      "name": "BeatTrail-Android-Music-App",
+      "url": "https://github.com/Omkar7376/BeatTrail-Android-Music-App",
+      "description": "Modern music player with Ktor streaming, Room & offline downloads.",
+      "language": "Kotlin",
+      "tags": ["compose", "ktor", "mvvm"]
+    },
+    {
+      "name": "stitchup-tailorAndroid",
+      "url": "https://github.com/Omkar7376/stitchup-tailorAndroid",
+      "description": "Tailor management Android app paired with a Node.js & MySQL API.",
+      "language": "Kotlin",
+      "tags": ["android", "node.js", "mysql"]
+    },
+    {
+      "name": "voltRoute",
+      "url": "https://github.com/Omkar7376/voltRoute",
+      "description": "EV charging station finder built with Flutter and custom backend.",
+      "language": "Dart",
+      "tags": ["flutter", "rest-api", "ev"]
+    },
+    {
+      "name": "ml_codes",
+      "url": "https://github.com/Omkar7376/ml_codes",
+      "description": "Machine learning models, notebooks, and Python data experiments.",
+      "language": "Python",
+      "tags": ["python", "ml", "pandas"]
+    }
+  ],
+  "links": [
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/omkar7376",
+      "label": "@omkar7376"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Omkar7376",
+      "label": "Omkar7376"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/omkar7376",
+      "label": "Omkar Mali"
+    },
+    {
+      "name": "Email",
+      "icon": "email",
+      "url": "mailto:omkarmali7376@gmail.com",
+      "label": "omkarmali7376"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

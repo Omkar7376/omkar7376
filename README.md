@@ -1,132 +1,109 @@
-# 👋 Hi, I'm Omkar Mali
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
+  <img alt="OMKAR — Android Developer &amp; Aspiring Data Scientist" src="profile/cards/header-light.svg" width="100%">
+</picture>
+</p>
 
-### 🚀 Software Developer | Android Developer | Aspiring Data Scientist
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
+  <img alt="About me git log" src="profile/cards/about-light.svg" width="100%">
+</picture>
+</p>
 
-## 👨‍💻 About Me
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
+  <img alt="Tech stack" src="profile/cards/stack-light.svg" width="100%">
+</picture>
+</p>
 
-- 🎓 MCA Graduate from TKIET, Warananagar
-- 💻 Software Developer with experience in Android application development
-- 📱 Experienced with Kotlin, Jetpack Compose, MVVM, REST APIs and modern Android development
-- 🚀 Completed a 6-month Mobile Application Development Internship
-- 🛠️ Worked on real-world applications involving Android, APIs, databases and backend technologies
-- 📊 Currently expanding my skills in Data Science, Machine Learning and Artificial Intelligence
-- 🐍 Strong interest in Python, NumPy, Pandas, Matplotlib and Seaborn
-- 📚 Continuously learning new technologies and improving problem-solving skills
-- 🎯 Looking for opportunities to build impactful software and grow as a technology professional
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
+  <img alt="GitHub stats" src="profile/cards/stats-light.svg" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
+  <img alt="Most used languages" src="profile/cards/languages-light.svg" width="49%">
+</picture>
+</p>
 
----
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
+  <img alt="GitHub contributions and streak" src="profile/cards/streak-light.svg" width="100%">
+</picture>
+</p>
 
-## 🛠️ Tech Stack
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg">
+  <img alt="Featured projects" src="profile/cards/projects-heading-light.svg" width="100%">
+</picture>
+</p>
 
-### 📱 Android Development
-![Kotlin](https://img.shields.io/badge/Kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)
-![Android](https://img.shields.io/badge/Android-%233DDC84.svg?style=for-the-badge&logo=android&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-%234285F4.svg?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![XML](https://img.shields.io/badge/XML-%23FF6600.svg?style=for-the-badge&logo=xml&logoColor=white)
+<p align="center">
+<a href="https://github.com/Omkar7376/BeatTrail-Android-Music-App"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
+  <img alt="BeatTrail-Android-Music-App — Modern music player with Ktor streaming, Room &amp; offline downloads." src="profile/cards/project-1-light.svg" width="49%">
+</picture></a>
+<a href="https://github.com/Omkar7376/stitchup-tailorAndroid"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
+  <img alt="stitchup-tailorAndroid — Tailor management Android app paired with a Node.js &amp; MySQL API." src="profile/cards/project-2-light.svg" width="49%">
+</picture></a>
+</p>
 
-### 🧩 Architecture & Libraries
-![MVVM](https://img.shields.io/badge/MVVM-Architecture-blue?style=for-the-badge)
-![Retrofit](https://img.shields.io/badge/Retrofit-REST%20API-green?style=for-the-badge)
-![Ktor](https://img.shields.io/badge/Ktor-%230087FF.svg?style=for-the-badge&logo=ktor&logoColor=white)
-![Room](https://img.shields.io/badge/Room-Database-orange?style=for-the-badge)
-![Koin](https://img.shields.io/badge/Koin-DI-purple?style=for-the-badge)
-![Dagger Hilt](https://img.shields.io/badge/Dagger%20Hilt-DI-red?style=for-the-badge)
-![DataStore](https://img.shields.io/badge/DataStore-Android-green?style=for-the-badge)
+<p align="center">
+<a href="https://github.com/Omkar7376/voltRoute"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
+  <img alt="voltRoute — EV charging station finder built with Flutter and custom backend." src="profile/cards/project-3-light.svg" width="49%">
+</picture></a>
+<a href="https://github.com/Omkar7376/ml_codes"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
+  <img alt="ml_codes — Machine learning models, notebooks, and Python data experiments." src="profile/cards/project-4-light.svg" width="49%">
+</picture></a>
+</p>
 
-### 🌐 Backend & Web
-![Node.js](https://img.shields.io/badge/Node.js-%23339933.svg?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=white)
-![REST API](https://img.shields.io/badge/REST%20API-005571?style=for-the-badge)
-![PHP](https://img.shields.io/badge/PHP-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
+<p align="center">
+<a href="https://instagram.com/omkar7376"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
+  <img alt="Instagram: @omkar7376" src="profile/cards/link-1-light.svg" width="23%">
+</picture></a>
+<a href="https://github.com/Omkar7376"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
+  <img alt="GitHub: Omkar7376" src="profile/cards/link-2-light.svg" width="23%">
+</picture></a>
+<a href="https://linkedin.com/in/omkar7376"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
+  <img alt="LinkedIn: Omkar Mali" src="profile/cards/link-3-light.svg" width="23%">
+</picture></a>
+<a href="mailto:omkarmali7376@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
+  <img alt="Email: omkarmali7376" src="profile/cards/link-4-light.svg" width="23%">
+</picture></a>
+</p>
 
-### 🐍 Data Science & Machine Learning
-![Python](https://img.shields.io/badge/Python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=matplotlib&logoColor=black)
-![Seaborn](https://img.shields.io/badge/Seaborn-Data%20Visualization-blue?style=for-the-badge)
-
-### 🗄️ Database
-![MySQL](https://img.shields.io/badge/MySQL-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
-![Microsoft SQL Server](https://img.shields.io/badge/MS%20SQL%20Server-%23CC2927.svg?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
-![Room](https://img.shields.io/badge/Room%20Database-Android-orange?style=for-the-badge)
-
-### ☁️ Tools & Platforms
-![Git](https://img.shields.io/badge/Git-%23F05032.svg?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-%23181717.svg?style=for-the-badge&logo=github&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-%23FF6C37.svg?style=for-the-badge&logo=postman&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-%23FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)
-![Render](https://img.shields.io/badge/Render-%2346E3B7.svg?style=for-the-badge&logo=render&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
-
----
-
-## 🚀 Featured Projects
-
-### 🐄 Warana Dairy App
-Mobile application designed for farmers to manage animal-related information.
-
-**Features:**
-- 🥛 Live milk records
-- 💰 Expense management
-- 🐄 Animal management
-- 🐣 Calving records
-- 💉 AI & PD records
-- 🔔 Health-related alerts
-- 📊 Village-wise analysis
-- 👨‍💼 Admin monitoring and user approval
-
-**Technology:** Kotlin, Android, MVVM, REST APIs, Backend & Database
-
----
-
-### 🎵 BeatTrail Music App
-
-A modern music application built using Jetpack Compose.
-
-**Features:**
-- 🎧 Music playback
-- 🔎 Search & filtering
-- 📥 Offline downloads
-- 📂 Playlist management
-- ▶️ Background playback
-- 💾 Local database
-- ⚙️ User preferences
-
-**Technology:** Kotlin, Jetpack Compose, Ktor, Room, Koin, DataStore
-
----
-
-### 👔 StitchUp – Tailor Management App
-
-A tailor management application developed with a modern mobile and backend architecture.
-
-**Technology:**
-- Android Jetpack Compose
-- Kotlin
-- MVVM
-- Ktor / REST APIs
-- Node.js
-- MySQL
-- Sequelize
-
----
-
-## 📊 Currently Learning
-
-```text
-Data Science
-    ↓
-Statistics & Probability
-    ↓
-Python for Data Science
-    ↓
-NumPy & Pandas
-    ↓
-Data Visualization
-    ↓
-Machine Learning
-    ↓
-Deep Learning
-    ↓
-Artificial Intelligence
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
+  <img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-light.svg" width="100%">
+</picture>
+</p>
