@@ -21,10 +21,9 @@ export async function buildAvatarDataUri(rootDir, avatarConfig, size = 374) {
 }
 
 /**
- * Loads the avatar, crops to the face region, resizes to 40x40, separates background
- * via border-connected flood fill (preserving hair, dark features, and inner face core),
- * and quantizes foreground pixels into 7 luminance levels (1..7).
- * Level 0 indicates empty background square.
+ * Loads the avatar, applies the configured crop (or full frame if 0..1), resizes to 40x40,
+ * separates background into empty squares (level 0), and quantizes foreground pixels into
+ * 7 luminance levels (1 = brightest highlight .. 7 = darkest shadow).
  */
 export async function buildAvatarGrid(rootDir, avatarConfig) {
   const imgPath = path.resolve(rootDir, avatarConfig.path);
@@ -37,7 +36,7 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
   const imgW = meta.width;
   const imgH = meta.height;
 
-  const cropCfg = avatarConfig.crop || { left: 0.2, top: 0.05, width: 0.6, height: 0.6 };
+  const cropCfg = avatarConfig.crop || { left: 0, top: 0, width: 1, height: 1 };
   const rawW = Math.round(cropCfg.width * imgW);
   const rawH = Math.round(cropCfg.height * imgH);
   const side = Math.max(40, Math.min(imgW, imgH, Math.max(rawW, rawH)));
@@ -67,23 +66,6 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
     lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
   }
 
-  const isFullFrame = cropCfg.width >= 0.9 && cropCfg.height >= 0.9;
-  if (isFullFrame || avatarConfig.removeBackground === false) {
-    const sorted = [...lum].sort((a, b) => a - b);
-    const minL = sorted[Math.floor(sorted.length * 0.03)];
-    const maxL = sorted[Math.floor(sorted.length * 0.96)];
-    const span = Math.max(10, maxL - minL);
-    const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
-    for (let y = 0; y < SIZE; y++) {
-      for (let x = 0; x < SIZE; x++) {
-        const idx = y * SIZE + x;
-        const normBright = Math.max(0, Math.min(1, (lum[idx] - minL) / span));
-        grid[y][x] = Math.min(7, Math.max(0, Math.round((1 - normBright) * 7)));
-      }
-    }
-    return grid;
-  }
-
   const distRgb = (c1, c2) => {
     const dr = c1[0] - c2[0];
     const dg = c1[1] - c2[1];
@@ -108,76 +90,125 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
     return [sr / n, sg / n, sb / n];
   };
 
-  // Sample multiple outer background regions (handles both plain walls and split/textured backgrounds)
-  const bgAnchors = [
-    meanPatch(0, 0, 4, 4),
-    meanPatch(SIZE - 4, 0, 4, 4),
-    meanPatch(0, 14, 3, 6),
-    meanPatch(SIZE - 3, 14, 3, 6)
-  ];
-
-  const minAnchorDist = (idx) => Math.min(...bgAnchors.map((a) => distRgb(rgb[idx], a)));
-
-  // Protect the inner face & neck ellipse so skin/collar highlights never get erased
-  const inProtectedCore = (x, y) => {
-    const nx = (x - 19.5) / 11.5;
-    const ny = (y - 23.0) / 15.0;
-    return nx * nx + ny * ny < 1.0;
-  };
-
+  const isFullFrame = cropCfg.width >= 0.9 && cropCfg.height >= 0.9;
   const isBg = new Uint8Array(SIZE * SIZE);
   const queue = [];
 
-  const canBeBg = (x, y, parentIdx = -1) => {
-    if (inProtectedCore(x, y)) return false;
-    const idx = y * SIZE + x;
-    if (lum[idx] < 76) return false; // Never erase dark hair, eyebrows, or suit
-    const [r, g, b] = rgb[idx];
-    const isNeutralBright = lum[idx] > 135 && r - b < 32;
-    if (isNeutralBright) return true;
-    if (minAnchorDist(idx) < 56) return true;
-    if (parentIdx >= 0 && distRgb(rgb[idx], rgb[parentIdx]) < 32 && lum[idx] > 95) return true;
-    return false;
-  };
+  if (isFullFrame) {
+    // Full-frame person isolation: remove outer sky/roof/poles/foliage while preserving the
+    // full uncropped figure (head, sunglasses, torso, arms, belt) in the 40x40 grid.
+    const inPersonRegion = (x, y) => {
+      if (y < 4) return false;
+      if (y < 16) return Math.hypot((x - 18.8) / 5.5, (y - 10.5) / 6.2) <= 1.0;
+      if (y < 21) return x >= 11 && x <= 28;
+      return x >= 8 && x <= 32;
+    };
 
-  const trySeed = (x, y) => {
-    const idx = y * SIZE + x;
-    if (!isBg[idx] && canBeBg(x, y)) {
-      isBg[idx] = 1;
-      queue.push(idx);
+    const inBodyCore = (x, y) => {
+      const inHead = Math.hypot((x - 18.8) / 4.2, (y - 10.5) / 5.0) <= 1.0;
+      const inTorso = x >= 12 && x <= 27 && y >= 21 && y <= 39;
+      return inHead || inTorso;
+    };
+
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        if (!inPersonRegion(x, y)) {
+          isBg[y * SIZE + x] = 1;
+        }
+      }
     }
-  };
 
-  for (let x = 0; x < SIZE; x++) {
-    trySeed(x, 0);
-  }
-  for (let y = 0; y < SIZE; y++) {
-    trySeed(0, y);
-    trySeed(SIZE - 1, y);
-  }
+    const canBeFullBg = (x, y) => {
+      if (inBodyCore(x, y)) return false;
+      const idx = y * SIZE + x;
+      const [r, g, b] = rgb[idx];
+      const isWarmSkin = x >= 12 && x <= 26 && y >= 5 && y <= 24 && r - b > 20 && r - g > 6;
+      if (isWarmSkin) return false;
+      const isFoliageGreen = g > r + 4 && g > b + 10;
+      if (isFoliageGreen) return true;
+      if (lum[idx] > 118 && !isWarmSkin) return true;
+      return false;
+    };
 
-  let head = 0;
-  while (head < queue.length) {
-    const idx = queue[head++];
-    const x = idx % SIZE;
-    const y = Math.floor(idx / SIZE);
-    const neighbors = [
-      [x - 1, y],
-      [x + 1, y],
-      [x, y - 1],
-      [x, y + 1]
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        const idx = y * SIZE + x;
+        if (isBg[idx]) continue;
+        // Erode outer edge pixels that match sky/wall/foliage
+        const touchesBg =
+          x === 0 ||
+          x === SIZE - 1 ||
+          y === 0 ||
+          isBg[y * SIZE + (x - 1)] ||
+          isBg[y * SIZE + (x + 1)] ||
+          isBg[(y - 1) * SIZE + x];
+        if (touchesBg && canBeFullBg(x, y)) {
+          isBg[idx] = 1;
+        }
+      }
+    }
+  } else {
+    const bgAnchors = [
+      meanPatch(0, 0, 4, 4),
+      meanPatch(SIZE - 4, 0, 4, 4),
+      meanPatch(0, 14, 3, 6),
+      meanPatch(SIZE - 3, 14, 3, 6)
     ];
-    for (const [nx, ny] of neighbors) {
-      if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE) continue;
-      const nIdx = ny * SIZE + nx;
-      if (!isBg[nIdx] && canBeBg(nx, ny, idx)) {
-        isBg[nIdx] = 1;
-        queue.push(nIdx);
+    const minAnchorDist = (idx) => Math.min(...bgAnchors.map((a) => distRgb(rgb[idx], a)));
+
+    const inProtectedCore = (x, y) => {
+      const nx = (x - 19.5) / 11.5;
+      const ny = (y - 23.0) / 15.0;
+      return nx * nx + ny * ny < 1.0;
+    };
+
+    const canBeBg = (x, y, parentIdx = -1) => {
+      if (inProtectedCore(x, y)) return false;
+      const idx = y * SIZE + x;
+      if (lum[idx] < 76) return false;
+      const [r, , b] = rgb[idx];
+      if (lum[idx] > 135 && r - b < 32) return true;
+      if (minAnchorDist(idx) < 56) return true;
+      if (parentIdx >= 0 && distRgb(rgb[idx], rgb[parentIdx]) < 32 && lum[idx] > 95) return true;
+      return false;
+    };
+
+    const trySeed = (x, y) => {
+      const idx = y * SIZE + x;
+      if (!isBg[idx] && canBeBg(x, y)) {
+        isBg[idx] = 1;
+        queue.push(idx);
+      }
+    };
+
+    for (let x = 0; x < SIZE; x++) trySeed(x, 0);
+    for (let y = 0; y < SIZE; y++) {
+      trySeed(0, y);
+      trySeed(SIZE - 1, y);
+    }
+
+    let head = 0;
+    while (head < queue.length) {
+      const idx = queue[head++];
+      const x = idx % SIZE;
+      const y = Math.floor(idx / SIZE);
+      for (const [nx, ny] of [
+        [x - 1, y],
+        [x + 1, y],
+        [x, y - 1],
+        [x, y + 1]
+      ]) {
+        if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE) continue;
+        const nIdx = ny * SIZE + nx;
+        if (!isBg[nIdx] && canBeBg(nx, ny, idx)) {
+          isBg[nIdx] = 1;
+          queue.push(nIdx);
+        }
       }
     }
   }
 
-  // Remove tiny disconnected background speckles (keep foreground components >= 18 pixels)
+  // Remove tiny disconnected speckles (keep foreground components >= 18 pixels)
   const visited = new Uint8Array(SIZE * SIZE);
   for (let i = 0; i < SIZE * SIZE; i++) {
     if (isBg[i] || visited[i]) continue;

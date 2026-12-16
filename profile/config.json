@@ -5,7 +5,7 @@
   "location": "Maharashtra, India",
   "avatar": {
     "path": "profile/avatar.jpg",
-    "style": "photo",
+    "style": "mosaic",
     "crop": {
       "left": 0,
       "top": 0,

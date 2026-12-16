@@ -66,10 +66,10 @@ export function buildAvatarShades(theme, mode) {
     ];
   }
 
-  // Dark mode: brightest skin -> light cream/coral, darkest hair -> deep dark red slightly above empty
+  // Dark mode: brightest skin -> light cream/coral, darkest hair/shirt -> visible deep green above empty
   const brightSkin = mixHex(sq[4], theme.text, 0.72);
   const midSkin = mixHex(sq[4], theme.text, 0.25);
-  const deepHair = mixHex(sq[0], sq[1], 0.55);
+  const deepHair = mixHex(sq[1], sq[2], 0.25);
   return [
     sq[0],
     brightSkin,
@@ -77,7 +77,7 @@ export function buildAvatarShades(theme, mode) {
     sq[4],
     sq[3],
     sq[2],
-    sq[1],
+    mixHex(sq[1], sq[2], 0.65),
     deepHair
   ];
 }
