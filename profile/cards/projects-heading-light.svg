@@ -57,10 +57,10 @@
     }
     /*]]>*/
   </style>
-  <rect x="1" y="1" width="1278" height="74" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5" />
+  <rect x="1" y="1" width="1278" height="74" rx="14" fill="#F4FAF5" stroke="#CFE4D3" stroke-width="1.5" />
   
-    <rect class="sq h-sq" x="34" y="31" width="14" height="14" rx="3" fill="#F7C6BF" style="animation-delay:0.00s" /><rect class="sq h-sq" x="52" y="31" width="14" height="14" rx="3" fill="#F7C6BF" style="animation-delay:0.08s" /><rect class="sq h-sq" x="70" y="31" width="14" height="14" rx="3" fill="#F08A80" style="animation-delay:0.16s" /><rect class="sq h-sq" x="88" y="31" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:0.24s" /><rect class="sq h-sq" x="106" y="31" width="14" height="14" rx="3" fill="#9A0B10" style="animation-delay:0.32s" /><rect class="sq h-sq" x="124" y="31" width="14" height="14" rx="3" fill="#F7C6BF" style="animation-delay:0.40s" />
-    <text x="156" y="44" font-size="18" font-weight="700" fill="#1E0B0C">FEATURED PROJECTS</text>
-    <text x="1244" y="43" text-anchor="end" font-size="13.5" font-weight="400" fill="#7A5E5A">4 repositories</text>
+    <rect class="sq h-sq" x="34" y="31" width="14" height="14" rx="3" fill="#A7E8B6" style="animation-delay:0.00s" /><rect class="sq h-sq" x="52" y="31" width="14" height="14" rx="3" fill="#A7E8B6" style="animation-delay:0.08s" /><rect class="sq h-sq" x="70" y="31" width="14" height="14" rx="3" fill="#52D170" style="animation-delay:0.16s" /><rect class="sq h-sq" x="88" y="31" width="14" height="14" rx="3" fill="#1FA643" style="animation-delay:0.24s" /><rect class="sq h-sq" x="106" y="31" width="14" height="14" rx="3" fill="#116329" style="animation-delay:0.32s" /><rect class="sq h-sq" x="124" y="31" width="14" height="14" rx="3" fill="#A7E8B6" style="animation-delay:0.40s" />
+    <text x="156" y="44" font-size="18" font-weight="700" fill="#0B1E10">FEATURED PROJECTS</text>
+    <text x="1244" y="43" text-anchor="end" font-size="13.5" font-weight="400" fill="#526D58">4 repositories</text>
   
 </svg>

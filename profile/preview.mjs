@@ -85,7 +85,7 @@ function buildHtml(config) {
       cursor: pointer;
       font-weight: 600;
     }
-    button.active { background: #e1141a; border-color: #e1141a; }
+    button.active { background: #1fa643; border-color: #1fa643; }
     .grid {
       max-width: 1840px;
       margin: 0 auto;

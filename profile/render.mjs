@@ -111,7 +111,7 @@ function renderHeaderCard(config, avatarGrid, theme, mode) {
 
   const rng = mulberry32(4207376);
   const letterFill = mode === 'light' ? theme.squares[4] : theme.squares[4];
-  const sweepFill = mode === 'light' ? '#FFE5E2' : '#FFFFFF';
+  const sweepFill = mode === 'light' ? '#E5FFE9' : '#FFFFFF';
   const randPalette = [theme.squares[1], theme.squares[2], theme.squares[3]];
 
   let nameGridSvg = '';

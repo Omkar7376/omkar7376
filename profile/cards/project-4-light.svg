@@ -61,34 +61,34 @@
     }
     /*]]>*/
   </style>
-  <rect x="1" y="1" width="628" height="190" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5" />
+  <rect x="1" y="1" width="628" height="190" rx="14" fill="#F4FAF5" stroke="#CFE4D3" stroke-width="1.5" />
   
     <g class="proj-body" style="animation-delay:0.36s">
-      <g transform="translate(30, 24) scale(0.9167)" fill="none" stroke="#9A0B10" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(30, 24) scale(0.9167)" fill="none" stroke="#116329" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z" />
         <path d="M5 17h14" />
         <path d="M9 8h6" />
       </g>
-      <text x="62" y="41" font-size="18" font-weight="700" fill="#1E0B0C">ml_codes</text>
-      <rect class="sq p-sq" x="532" y="28" width="12" height="12" rx="2.5" fill="#9A0B10" style="animation-delay:0.00s" /><rect class="sq p-sq" x="548" y="28" width="12" height="12" rx="2.5" fill="#F7C6BF" style="animation-delay:0.09s" /><rect class="sq p-sq" x="564" y="28" width="12" height="12" rx="2.5" fill="#F08A80" style="animation-delay:0.18s" /><rect class="sq p-sq" x="580" y="28" width="12" height="12" rx="2.5" fill="#E1141A" style="animation-delay:0.27s" />
-      <line x1="30" y1="58" x2="600" y2="58" stroke="#EAD3CC" stroke-width="1" />
-      <text x="30" y="90" font-size="14" font-weight="400" fill="#7A5E5A">Machine learning models, notebooks, and Python data</text><text x="30" y="112" font-size="14" font-weight="400" fill="#7A5E5A">experiments.</text>
-      <rect class="sq p-sq" x="30" y="149" width="12" height="12" rx="3" fill="#9A0B10" style="animation-delay:0.25s" />
-      <text x="50" y="160" font-size="13.5" font-weight="700" fill="#1E0B0C">Python</text>
+      <text x="62" y="41" font-size="18" font-weight="700" fill="#0B1E10">ml_codes</text>
+      <rect class="sq p-sq" x="532" y="28" width="12" height="12" rx="2.5" fill="#116329" style="animation-delay:0.00s" /><rect class="sq p-sq" x="548" y="28" width="12" height="12" rx="2.5" fill="#A7E8B6" style="animation-delay:0.09s" /><rect class="sq p-sq" x="564" y="28" width="12" height="12" rx="2.5" fill="#52D170" style="animation-delay:0.18s" /><rect class="sq p-sq" x="580" y="28" width="12" height="12" rx="2.5" fill="#1FA643" style="animation-delay:0.27s" />
+      <line x1="30" y1="58" x2="600" y2="58" stroke="#CFE4D3" stroke-width="1" />
+      <text x="30" y="90" font-size="14" font-weight="400" fill="#526D58">Machine learning models, notebooks, and Python data</text><text x="30" y="112" font-size="14" font-weight="400" fill="#526D58">experiments.</text>
+      <rect class="sq p-sq" x="30" y="149" width="12" height="12" rx="3" fill="#116329" style="animation-delay:0.25s" />
+      <text x="50" y="160" font-size="13.5" font-weight="700" fill="#0B1E10">Python</text>
       
       <g class="sq tag-pill" style="animation-delay:0.55s">
-        <rect x="520.6" y="142" width="77.39999999999999" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
-        <text x="559.3000000000001" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#7A5E5A">#pandas</text>
+        <rect x="520.6" y="142" width="77.39999999999999" height="26" rx="6" fill="#E6F2E9" stroke="#CFE4D3" stroke-width="1" />
+        <text x="559.3000000000001" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#526D58">#pandas</text>
       </g>
     
       <g class="sq tag-pill" style="animation-delay:0.45s">
-        <rect x="458.6" y="142" width="54" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
-        <text x="485.6" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#7A5E5A">#ml</text>
+        <rect x="458.6" y="142" width="54" height="26" rx="6" fill="#E6F2E9" stroke="#CFE4D3" stroke-width="1" />
+        <text x="485.6" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#526D58">#ml</text>
       </g>
     
       <g class="sq tag-pill" style="animation-delay:0.35s">
-        <rect x="373.20000000000005" y="142" width="77.39999999999999" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
-        <text x="411.90000000000003" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#7A5E5A">#python</text>
+        <rect x="373.20000000000005" y="142" width="77.39999999999999" height="26" rx="6" fill="#E6F2E9" stroke="#CFE4D3" stroke-width="1" />
+        <text x="411.90000000000003" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#526D58">#python</text>
       </g>
     
     </g>

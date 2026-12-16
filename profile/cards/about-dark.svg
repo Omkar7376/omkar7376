@@ -70,45 +70,45 @@
     }
     /*]]>*/
   </style>
-  <rect x="1" y="1" width="1278" height="290" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5" />
+  <rect x="1" y="1" width="1278" height="290" rx="14" fill="#0A120C" stroke="#1B2E20" stroke-width="1.5" />
   
-    <rect x="34" y="24" width="14" height="14" rx="3" fill="#E1141A" />
-    <text x="58" y="36" font-size="16" font-weight="700" fill="#FBF3EC">ABOUT</text>
-    <text x="1244" y="36" text-anchor="end" font-size="13" font-weight="400" fill="#A98F8B">git log --graph --oneline</text>
-    <line x1="34" y1="52" x2="1246" y2="52" stroke="#2E1A1C" stroke-width="1" />
-    <rect class="branch-line" x="54.5" y="78" width="3" height="144" rx="1.5" fill="#9A1218" />
+    <rect x="34" y="24" width="14" height="14" rx="3" fill="#2DA44E" />
+    <text x="58" y="36" font-size="16" font-weight="700" fill="#F2FBF4">ABOUT</text>
+    <text x="1244" y="36" text-anchor="end" font-size="13" font-weight="400" fill="#8AA891">git log --graph --oneline</text>
+    <line x1="34" y1="52" x2="1246" y2="52" stroke="#1B2E20" stroke-width="1" />
+    <rect class="branch-line" x="54.5" y="78" width="3" height="144" rx="1.5" fill="#1B6E3D" />
     
       <g class="commit-row" style="animation-delay:0.20s">
-        <rect x="49" y="71" width="14" height="14" rx="3.5" fill="#FF5A5E" stroke="#140A0B" stroke-width="2" />
-        <text x="86" y="82" font-size="15" font-weight="700" fill="#E1141A">e821517</text>
-        <rect x="172" y="66" width="128" height="24" rx="6" fill="#24100F" stroke="#E1141A" stroke-width="1" />
-           <text x="182" y="82" font-size="13" font-weight="700" fill="#FF5A5E">(HEAD -&gt; main)</text>
-        <text x="314" y="82" font-size="15" font-weight="400" fill="#FBF3EC">feat: expanding into ML, NumPy &amp; data visualization</text>
-        <text x="1244" y="82" text-anchor="end" font-size="13.5" font-weight="400" fill="#A98F8B">today</text>
+        <rect x="49" y="71" width="14" height="14" rx="3.5" fill="#4AE168" stroke="#0A120C" stroke-width="2" />
+        <text x="86" y="82" font-size="15" font-weight="700" fill="#2DA44E">e821517</text>
+        <rect x="172" y="66" width="128" height="24" rx="6" fill="#132217" stroke="#2DA44E" stroke-width="1" />
+           <text x="182" y="82" font-size="13" font-weight="700" fill="#4AE168">(HEAD -&gt; main)</text>
+        <text x="314" y="82" font-size="15" font-weight="400" fill="#F2FBF4">feat: expanding into ML, NumPy &amp; data visualization</text>
+        <text x="1244" y="82" text-anchor="end" font-size="13.5" font-weight="400" fill="#8AA891">today</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.48s">
-        <rect x="49" y="119" width="14" height="14" rx="3.5" fill="#9A1218" stroke="#140A0B" stroke-width="2" />
-        <text x="86" y="130" font-size="15" font-weight="700" fill="#E1141A">f6a93bd</text>
+        <rect x="49" y="119" width="14" height="14" rx="3.5" fill="#1B6E3D" stroke="#0A120C" stroke-width="2" />
+        <text x="86" y="130" font-size="15" font-weight="700" fill="#2DA44E">f6a93bd</text>
         
-        <text x="172" y="130" font-size="15" font-weight="400" fill="#FBF3EC">learn: training predictive models in Python &amp; Pandas</text>
-        <text x="1244" y="130" text-anchor="end" font-size="13.5" font-weight="400" fill="#A98F8B">this week</text>
+        <text x="172" y="130" font-size="15" font-weight="400" fill="#F2FBF4">learn: training predictive models in Python &amp; Pandas</text>
+        <text x="1244" y="130" text-anchor="end" font-size="13.5" font-weight="400" fill="#8AA891">this week</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.76s">
-        <rect x="49" y="167" width="14" height="14" rx="3.5" fill="#5A0D12" stroke="#140A0B" stroke-width="2" />
-        <text x="86" y="178" font-size="15" font-weight="700" fill="#E1141A">7c5f74e</text>
+        <rect x="49" y="167" width="14" height="14" rx="3.5" fill="#0E4429" stroke="#0A120C" stroke-width="2" />
+        <text x="86" y="178" font-size="15" font-weight="700" fill="#2DA44E">7c5f74e</text>
         
-        <text x="172" y="178" font-size="15" font-weight="400" fill="#FBF3EC">ship: BeatTrail Compose music app &amp; StitchUp backend</text>
-        <text x="1244" y="178" text-anchor="end" font-size="13.5" font-weight="400" fill="#A98F8B">last month</text>
+        <text x="172" y="178" font-size="15" font-weight="400" fill="#F2FBF4">ship: BeatTrail Compose music app &amp; StitchUp backend</text>
+        <text x="1244" y="178" text-anchor="end" font-size="13.5" font-weight="400" fill="#8AA891">last month</text>
       </g>
     
       <g class="commit-row" style="animation-delay:1.04s">
-        <rect x="49" y="215" width="14" height="14" rx="3.5" fill="#5A0D12" stroke="#140A0B" stroke-width="2" />
-        <text x="86" y="226" font-size="15" font-weight="700" fill="#E1141A">e0be5f3</text>
+        <rect x="49" y="215" width="14" height="14" rx="3.5" fill="#0E4429" stroke="#0A120C" stroke-width="2" />
+        <text x="86" y="226" font-size="15" font-weight="700" fill="#2DA44E">e0be5f3</text>
         
-        <text x="172" y="226" font-size="15" font-weight="400" fill="#FBF3EC">init: started Android &amp; Kotlin journey at TKIET MCA</text>
-        <text x="1244" y="226" text-anchor="end" font-size="13.5" font-weight="400" fill="#A98F8B">2024</text>
+        <text x="172" y="226" font-size="15" font-weight="400" fill="#F2FBF4">init: started Android &amp; Kotlin journey at TKIET MCA</text>
+        <text x="1244" y="226" text-anchor="end" font-size="13.5" font-weight="400" fill="#8AA891">2024</text>
       </g>
     
   

@@ -6,10 +6,10 @@
   "avatar": {
     "path": "profile/avatar.jpg",
     "crop": {
-      "left": 0.39,
-      "top": 0.09,
-      "width": 0.32,
-      "height": 0.31
+      "left": 0.24,
+      "top": 0.13,
+      "width": 0.52,
+      "height": 0.52
     }
   },
   "about": [
@@ -106,18 +106,18 @@
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F4FAF5",
+      "border": "#CFE4D3",
+      "text": "#0B1E10",
+      "secondary": "#526D58",
+      "squares": ["#E6F2E9", "#A7E8B6", "#52D170", "#1FA643", "#116329"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#0A120C",
+      "border": "#1B2E20",
+      "text": "#F2FBF4",
+      "secondary": "#8AA891",
+      "squares": ["#132217", "#0E4429", "#1B6E3D", "#2DA44E", "#4AE168"]
     }
   }
 }

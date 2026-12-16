@@ -3,8 +3,9 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 /**
- * Loads the avatar, crops to the face region, resizes to 40x40, separates plain background
- * via border-connected flood fill, and quantizes foreground pixels into 7 luminance levels (1..7).
+ * Loads the avatar, crops to the face region, resizes to 40x40, separates background
+ * via border-connected flood fill (preserving hair, dark features, and inner face core),
+ * and quantizes foreground pixels into 7 luminance levels (1..7).
  * Level 0 indicates empty background square.
  */
 export async function buildAvatarGrid(rootDir, avatarConfig) {
@@ -48,36 +49,65 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
     lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
   }
 
-  // Estimate plain background color from the top corners (5x5 patches on top-left & top-right)
-  const samples = [];
-  for (let y = 0; y < 5; y++) {
-    for (let x = 0; x < 5; x++) {
-      samples.push(rgb[y * SIZE + x]);
-      samples.push(rgb[y * SIZE + (SIZE - 1 - x)]);
-    }
-  }
-  const bgMean = samples.reduce(
-    (acc, c) => [acc[0] + c[0], acc[1] + c[1], acc[2] + c[2]],
-    [0, 0, 0]
-  ).map((v) => v / samples.length);
-
-  // Compute color distance of each pixel to the background sample
-  const colorDist = (idx) => {
-    const [r, g, b] = rgb[idx];
-    const dr = r - bgMean[0];
-    const dg = g - bgMean[1];
-    const db = b - bgMean[2];
+  const distRgb = (c1, c2) => {
+    const dr = c1[0] - c2[0];
+    const dg = c1[1] - c2[1];
+    const db = c1[2] - c2[2];
     return Math.sqrt(dr * dr + dg * dg + db * db);
   };
 
-  // Flood-fill from outer border (top, left, right edges) where pixels match the plain background
+  const meanPatch = (x0, y0, w, h) => {
+    let sr = 0;
+    let sg = 0;
+    let sb = 0;
+    let n = 0;
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        const [r, g, b] = rgb[y * SIZE + x];
+        sr += r;
+        sg += g;
+        sb += b;
+        n++;
+      }
+    }
+    return [sr / n, sg / n, sb / n];
+  };
+
+  // Sample multiple outer background regions (handles both plain walls and split/textured backgrounds)
+  const bgAnchors = [
+    meanPatch(0, 0, 4, 4),
+    meanPatch(SIZE - 4, 0, 4, 4),
+    meanPatch(0, 14, 3, 6),
+    meanPatch(SIZE - 3, 14, 3, 6)
+  ];
+
+  const minAnchorDist = (idx) => Math.min(...bgAnchors.map((a) => distRgb(rgb[idx], a)));
+
+  // Protect the inner face & neck ellipse so skin/collar highlights never get erased
+  const inProtectedCore = (x, y) => {
+    const nx = (x - 19.5) / 11.5;
+    const ny = (y - 23.0) / 15.0;
+    return nx * nx + ny * ny < 1.0;
+  };
+
   const isBg = new Uint8Array(SIZE * SIZE);
   const queue = [];
-  const BG_THRESHOLD = 42;
+
+  const canBeBg = (x, y, parentIdx = -1) => {
+    if (inProtectedCore(x, y)) return false;
+    const idx = y * SIZE + x;
+    if (lum[idx] < 76) return false; // Never erase dark hair, eyebrows, or suit
+    const [r, g, b] = rgb[idx];
+    const isNeutralBright = lum[idx] > 135 && r - b < 32;
+    if (isNeutralBright) return true;
+    if (minAnchorDist(idx) < 56) return true;
+    if (parentIdx >= 0 && distRgb(rgb[idx], rgb[parentIdx]) < 32 && lum[idx] > 95) return true;
+    return false;
+  };
 
   const trySeed = (x, y) => {
     const idx = y * SIZE + x;
-    if (!isBg[idx] && colorDist(idx) < BG_THRESHOLD) {
+    if (!isBg[idx] && canBeBg(x, y)) {
       isBg[idx] = 1;
       queue.push(idx);
     }
@@ -105,14 +135,44 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
     for (const [nx, ny] of neighbors) {
       if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE) continue;
       const nIdx = ny * SIZE + nx;
-      if (!isBg[nIdx] && colorDist(nIdx) < BG_THRESHOLD) {
+      if (!isBg[nIdx] && canBeBg(nx, ny, idx)) {
         isBg[nIdx] = 1;
         queue.push(nIdx);
       }
     }
   }
 
-  // Contrast-stretch foreground luminance (5th..96th percentile) into 7 shades (1 = brightest, 7 = darkest)
+  // Remove tiny disconnected background speckles (keep foreground components >= 18 pixels)
+  const visited = new Uint8Array(SIZE * SIZE);
+  for (let i = 0; i < SIZE * SIZE; i++) {
+    if (isBg[i] || visited[i]) continue;
+    const comp = [i];
+    visited[i] = 1;
+    let cHead = 0;
+    while (cHead < comp.length) {
+      const cur = comp[cHead++];
+      const cx = cur % SIZE;
+      const cy = Math.floor(cur / SIZE);
+      for (const [nx, ny] of [
+        [cx - 1, cy],
+        [cx + 1, cy],
+        [cx, cy - 1],
+        [cx, cy + 1]
+      ]) {
+        if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE) continue;
+        const nIdx = ny * SIZE + nx;
+        if (!isBg[nIdx] && !visited[nIdx]) {
+          visited[nIdx] = 1;
+          comp.push(nIdx);
+        }
+      }
+    }
+    if (comp.length < 18) {
+      for (const idx of comp) isBg[idx] = 1;
+    }
+  }
+
+  // Contrast-stretch foreground luminance (4th..96th percentile) into 7 shades (1 = brightest, 7 = darkest)
   const fgLums = [];
   for (let i = 0; i < SIZE * SIZE; i++) {
     if (!isBg[i]) fgLums.push(lum[i]);
@@ -131,9 +191,7 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
         grid[y][x] = 0;
         continue;
       }
-      // Normalized brightness 0 (darkest) .. 1 (brightest)
       const normBright = Math.max(0, Math.min(1, (lum[idx] - minL) / span));
-      // Darkness index 1 (brightest highlight) .. 7 (darkest hair/shadow)
       const darkness = Math.min(7, Math.max(1, Math.round((1 - normBright) * 6) + 1));
       grid[y][x] = darkness;
     }
