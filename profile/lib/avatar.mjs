@@ -3,6 +3,24 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 /**
+ * Encodes the avatar image as a base64 JPEG at target square size without zooming or cropping.
+ */
+export async function buildAvatarDataUri(rootDir, avatarConfig, size = 374) {
+  const imgPath = path.resolve(rootDir, avatarConfig.path);
+  if (!fs.existsSync(imgPath)) {
+    throw new Error(`Avatar image not found: ${imgPath}`);
+  }
+
+  const buf = await sharp(imgPath)
+    .rotate()
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toBuffer();
+
+  return `data:image/jpeg;base64,${buf.toString('base64')}`;
+}
+
+/**
  * Loads the avatar, crops to the face region, resizes to 40x40, separates background
  * via border-connected flood fill (preserving hair, dark features, and inner face core),
  * and quantizes foreground pixels into 7 luminance levels (1..7).
@@ -47,6 +65,23 @@ export async function buildAvatarGrid(rootDir, avatarConfig) {
     const b = data[i * 3 + 2];
     rgb.push([r, g, b]);
     lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+  }
+
+  const isFullFrame = cropCfg.width >= 0.9 && cropCfg.height >= 0.9;
+  if (isFullFrame || avatarConfig.removeBackground === false) {
+    const sorted = [...lum].sort((a, b) => a - b);
+    const minL = sorted[Math.floor(sorted.length * 0.03)];
+    const maxL = sorted[Math.floor(sorted.length * 0.96)];
+    const span = Math.max(10, maxL - minL);
+    const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        const idx = y * SIZE + x;
+        const normBright = Math.max(0, Math.min(1, (lum[idx] - minL) / span));
+        grid[y][x] = Math.min(7, Math.max(0, Math.round((1 - normBright) * 7)));
+      }
+    }
+    return grid;
   }
 
   const distRgb = (c1, c2) => {

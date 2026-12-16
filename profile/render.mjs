@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildAvatarGrid } from './lib/avatar.mjs';
+import { buildAvatarDataUri, buildAvatarGrid } from './lib/avatar.mjs';
 import { renderIconSvg } from './lib/icons.mjs';
 import { buildPixelNameGrid, mulberry32 } from './lib/pixel-font.mjs';
 import {
@@ -77,26 +77,52 @@ const COMMON_KEYFRAMES = `
 `;
 
 // 1. HEADER CARD (1280x420)
-function renderHeaderCard(config, avatarGrid, theme, mode) {
+function renderHeaderCard(config, avatarAsset, theme, mode) {
   const width = 1280;
   const height = 420;
-  const shades = buildAvatarShades(theme, mode);
-
-  // Left: 40x40 face grid
-  const avPitch = 9;
-  const avSize = 7.5;
-  const avStartX = 34;
-  const avStartY = 31;
   let avatarSvg = '';
 
-  for (let r = 0; r < 40; r++) {
-    for (let c = 0; c < 40; c++) {
-      const level = avatarGrid[r][c];
-      const fill = shades[level];
-      const x = (avStartX + c * avPitch).toFixed(1);
-      const y = (avStartY + r * avPitch).toFixed(1);
-      const delay = ((r + c) * 0.014).toFixed(3);
-      avatarSvg += `<rect class="sq av-sq" x="${x}" y="${y}" width="${avSize}" height="${avSize}" rx="1.8" fill="${fill}" style="animation-delay:${delay}s" />`;
+  if (avatarAsset.style === 'photo') {
+    const corners = [
+      [34, 31, theme.squares[4], '0.15'],
+      [380, 31, theme.squares[3], '0.30'],
+      [34, 377, theme.squares[2], '0.45'],
+      [380, 377, theme.squares[4], '0.60']
+    ];
+    const cornerDots = corners
+      .map(
+        ([cx, cy, fill, d]) =>
+          `<rect class="sq av-sq" x="${cx}" y="${cy}" width="12" height="12" rx="3" fill="${fill}" style="animation-delay:${d}s" />`
+      )
+      .join('');
+
+    avatarSvg = `
+      <defs>
+        <clipPath id="avatar-clip-${mode}">
+          <rect x="28" y="25" width="370" height="370" rx="10" />
+        </clipPath>
+      </defs>
+      <g class="sq av-photo" style="animation-delay:0.1s">
+        <image x="28" y="25" width="370" height="370" preserveAspectRatio="xMidYMid meet" clip-path="url(#avatar-clip-${mode})" xlink:href="${avatarAsset.dataUri}" href="${avatarAsset.dataUri}" />
+      </g>
+      ${cornerDots}
+    `;
+  } else {
+    const shades = buildAvatarShades(theme, mode);
+    const avPitch = 9;
+    const avSize = 7.5;
+    const avStartX = 34;
+    const avStartY = 31;
+
+    for (let r = 0; r < 40; r++) {
+      for (let c = 0; c < 40; c++) {
+        const level = avatarAsset.grid[r][c];
+        const fill = shades[level];
+        const x = (avStartX + c * avPitch).toFixed(1);
+        const y = (avStartY + r * avPitch).toFixed(1);
+        const delay = ((r + c) * 0.014).toFixed(3);
+        avatarSvg += `<rect class="sq av-sq" x="${x}" y="${y}" width="${avSize}" height="${avSize}" rx="1.8" fill="${fill}" style="animation-delay:${delay}s" />`;
+      }
     }
   }
 
@@ -161,7 +187,7 @@ function renderHeaderCard(config, avatarGrid, theme, mode) {
 
   const animationCss = `
     ${COMMON_KEYFRAMES}
-    .av-sq {
+    .av-sq, .av-photo {
       opacity: 1;
       transform: scale(1);
       animation: popIn 12s ease-out infinite both;
@@ -930,13 +956,17 @@ async function main() {
     ? { isSample: false, ...JSON.parse(fs.readFileSync(GITHUB_DATA_PATH, 'utf8')) }
     : getSampleGitHubData(config.username);
 
-  const avatarGrid = await buildAvatarGrid(ROOT, config.avatar);
+  const avatarStyle = config.avatar?.style || 'mosaic';
+  const avatarAsset =
+    avatarStyle === 'photo'
+      ? { style: 'photo', dataUri: await buildAvatarDataUri(ROOT, config.avatar, 370) }
+      : { style: 'mosaic', grid: await buildAvatarGrid(ROOT, config.avatar) };
   const fontEmbedder = new FontEmbedder(FONTS_DIR);
 
   fs.mkdirSync(CARDS_DIR, { recursive: true });
 
   const specs = [
-    { name: 'header', render: (theme, mode) => renderHeaderCard(config, avatarGrid, theme, mode) },
+    { name: 'header', render: (theme, mode) => renderHeaderCard(config, avatarAsset, theme, mode) },
     { name: 'about', render: (theme) => renderAboutCard(config, theme) },
     { name: 'stack', render: (theme) => renderStackCard(config, theme) },
     { name: 'stats', render: (theme) => renderStatsCard(ghData, theme) },

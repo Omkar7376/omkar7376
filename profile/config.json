@@ -5,11 +5,12 @@
   "location": "Maharashtra, India",
   "avatar": {
     "path": "profile/avatar.jpg",
+    "style": "photo",
     "crop": {
-      "left": 0.24,
-      "top": 0.13,
-      "width": 0.52,
-      "height": 0.52
+      "left": 0,
+      "top": 0,
+      "width": 1,
+      "height": 1
     }
   },
   "about": [
