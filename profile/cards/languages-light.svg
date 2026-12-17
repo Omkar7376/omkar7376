@@ -72,7 +72,7 @@
       <g class="lang-leg" style="animation-delay:0.20s">
         <rect x="312" y="83" width="16" height="16" rx="4" fill="#116329" />
         <text x="338" y="96" font-size="15" font-weight="700" fill="#0B1E10">Jupyter Notebook</text>
-        <text x="596" y="96" text-anchor="end" font-size="14" font-weight="400" fill="#526D58">29.3%</text>
+        <text x="596" y="96" text-anchor="end" font-size="14" font-weight="400" fill="#526D58">29.2%</text>
         <rect x="312" y="106" width="284" height="5" rx="2.5" fill="#E6F2E9" />
         <rect x="312" y="106" width="82" height="5" rx="2.5" fill="#116329" />
       </g>
@@ -88,7 +88,7 @@
       <g class="lang-leg" style="animation-delay:0.52s">
         <rect x="312" y="171" width="16" height="16" rx="4" fill="#52D170" />
         <text x="338" y="184" font-size="15" font-weight="700" fill="#0B1E10">JavaScript</text>
-        <text x="596" y="184" text-anchor="end" font-size="14" font-weight="400" fill="#526D58">20.2%</text>
+        <text x="596" y="184" text-anchor="end" font-size="14" font-weight="400" fill="#526D58">20.4%</text>
         <rect x="312" y="194" width="284" height="5" rx="2.5" fill="#E6F2E9" />
         <rect x="312" y="194" width="57" height="5" rx="2.5" fill="#52D170" />
       </g>
